@@ -1,0 +1,30 @@
+(async()=>{
+  const tick=()=>new Promise(r=>requestAnimationFrame(r));
+  const wait=async fn=>{for(let n=0;n<600;n++){if(fn())return;await tick()}throw Error('preview timeout')};
+  await wait(()=>document.body.dataset.ready==='1');
+  const p=window.__pet,s=p.school,api=window.petAPI;
+  const {workArea:a}=p.view;
+  api.patchSettings({visibleSpecies:['bass','smallmouth','salmon','culter','snakehead','mandarin'],mode:'lure',lure:'vib',showNames:true});
+  await wait(()=>s.members.length===6&&s.settings.lure==='vib'&&s.settings.mode==='lure');
+  s.arrange();
+  const x=Math.round(a.x+a.width*.474),y=Math.round(a.y+a.height*.665);
+  const input=type=>window.dispatchEvent(new MouseEvent(type,{button:0,screenX:x,screenY:y,bubbles:true}));
+  input('mousemove');input('mousedown');input('mouseup');
+  await wait(()=>s.anglers.length>0);
+  p.overlay.hideToast();
+  const w=s.waterArea();
+  await wait(()=>p.lure.mode!=='cast' && p.lure.pos.y>w.y+w.h*.22 || !!s.guard);
+  if(p.lure.castTo.x!==x || p.lure.castTo.y!==y)throw Error('click mismatch');
+  window.dispatchEvent(new MouseEvent('mousemove',{screenX:a.x+45,screenY:a.y+45,bubbles:true}));
+  await tick();await tick();
+  const tip=s.waterTip();
+  if(tip.x!==p.lure.castFrom.x || tip.y!==p.lure.castFrom.y)throw Error('rod moved after cast');
+  const alpha=p.overlay.ctx.getContextAttributes().alpha;
+  const parent=getComputedStyle(document.body).backgroundColor;
+  const gl=p.renderer.getContext();
+  const fish=s.members.map(g=>[g.label,Math.round(g.fish.pos.x),Math.round(g.fish.pos.y)]);
+  if(!alpha||!gl.getContextAttributes().alpha||!parent.includes('0, 0, 0, 0'))throw Error(parent);
+  const frame={ok:true,fish,parent,alpha,water:w,tip,lure:p.lure.pos,gpuError:gl.getError()};
+  s.settings.hidden=true;
+  return frame;
+})()

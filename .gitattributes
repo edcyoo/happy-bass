@@ -1,0 +1,10 @@
+# Preserve the exact bytes used by the renderer's patch and test scripts.
+* -text
+*.glb binary
+*.png binary
+*.webp binary
+*.woff2 binary
+*.icns binary
+*.ico binary
+*.wasm binary
+*.docx binary

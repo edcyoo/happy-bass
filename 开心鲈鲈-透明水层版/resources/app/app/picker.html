@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>选择桌面鱼</title>
+  <link rel="stylesheet" href="picker.css">
+  <script src="picker.js" defer></script>
+</head>
+<body>
+  <div class="picker-shell">
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <span class="titlebar-mark" aria-hidden="true"></span>
+        <h1 class="titlebar-title">选择桌面鱼</h1>
+      </div>
+      <button type="button" id="close-btn" class="close-btn" aria-label="关闭窗口" title="关闭 (Esc)">
+        <svg aria-hidden="true" viewBox="0 0 16 16">
+          <path d="M4.25 4.25 11.75 11.75M11.75 4.25 4.25 11.75"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="summary" aria-label="选择概况">
+      <div class="summary-top">
+        <p id="selection-count" class="selection-count" aria-live="polite">已选 0 / 6 条</p>
+        <div class="quick-actions" role="group" aria-label="快捷操作">
+          <button type="button" id="select-all-btn" class="quick-btn" disabled>全选</button>
+          <span class="quick-divider" aria-hidden="true"></span>
+          <button type="button" id="only-active-btn" class="quick-btn" disabled>只留当前鱼</button>
+        </div>
+      </div>
+      <p class="subtitle">每种限一条，未选的鱼会暂停成长和饥饿。</p>
+    </section>
+
+    <main class="list-area" aria-label="可选鱼种">
+      <div id="fish-list" class="fish-list" role="group" aria-label="桌面出现的鱼"></div>
+    </main>
+
+    <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <button type="button" id="cancel-btn" class="btn btn-secondary">取消</button>
+      <button type="button" id="apply-btn" class="btn btn-primary" disabled>应用</button>
+    </footer>
+  </div>
+</body>
+</html>

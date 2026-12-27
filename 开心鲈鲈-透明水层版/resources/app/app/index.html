@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data:;"
+    />
+    <title>开心鲈鲈 · 透明水层版</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="blue-control.css" />
+    <link rel="stylesheet" href="assets/handwriting/ma-shan-zheng.css" />
+    <link rel="stylesheet" href="fishing-photo.css" />
+  </head>
+  <body>
+    <canvas id="gl"></canvas>
+    <canvas id="ui"></canvas>
+    <section id="death-bubble" aria-label="死亡" hidden>
+      <strong>死亡</strong>
+      <span id="death-count"></span>
+      <button id="raise-again" type="button">再养一条</button>
+    </section>
+    <section id="polaroid" aria-label="渔获拍立得" hidden>
+      <article class="photo-paper" aria-label="Fishing Log">
+        <div class="paper-texture" aria-hidden="true"></div>
+        <span class="shutter-flash" aria-hidden="true"></span>
+        <section class="film-frame">
+          <div class="photo-viewport" data-card="viewport">
+            <img data-card="photo" alt="渔获照片" draggable="false" />
+            <div class="film-effect film-vignette" data-card="vignette" aria-hidden="true"></div>
+            <div class="film-effect film-grain" data-card="grain" aria-hidden="true"></div>
+            <div class="film-effect film-leak" data-card="leak" aria-hidden="true"></div>
+            <div class="photo-laminate" aria-hidden="true"></div>
+          </div>
+        </section>
+        <footer class="handwritten-details">
+          <div class="weight-block">
+            <div class="weight-label" data-card="weight"></div>
+            <span class="record-mark" data-card="record" hidden>同种新纪录</span>
+          </div>
+          <div class="catch-notes">
+            <p class="catch-species"><span data-card="speciesName"></span><span data-card="length"></span></p>
+            <p class="catch-lure" data-card="lure"></p>
+            <p class="catch-date" data-card="date"></p>
+          </div>
+        </footer>
+      </article>
+      <div class="card-toolbar">
+        <button type="button" id="polaroid-release" class="blue-control" data-card="release">放流</button>
+      </div>
+    </section>
+    <div id="toast" hidden></div>
+    <script src="species-visuals.js"></script>
+    <script src="bundle.js"></script>
+  </body>
+</html>

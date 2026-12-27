@@ -1,0 +1,114 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+
+#gl,
+#ui {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#ui {
+  pointer-events: none;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  background: rgba(20, 22, 24, 0.78);
+  color: #f4f6f8;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 260ms ease-out;
+  pointer-events: none;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+
+#death-bubble {
+  position: fixed;
+  z-index: 2;
+  transform: translate(-50%, -100%);
+  box-sizing: border-box;
+  padding: 8px 13px 5px;
+  border-radius: 19px 22px 18px 21px;
+  background: #fff8e9;
+  color: #28343c;
+  box-shadow: 0 2px 8px #1c293630;
+  font: 12px/1.35 -apple-system, "Microsoft YaHei", sans-serif;
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: auto;
+}
+#death-bubble[hidden] { display: none; }
+#death-bubble::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 8px);
+  top: calc(100% - 1px);
+  width: 16px;
+  height: 9px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 36% 100%);
+}
+#death-bubble strong { display: block; font-size: 16px; }
+.school-tag {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  pointer-events: none;
+  white-space: nowrap;
+  color: #f5fcff;
+  font: 500 12px/1.3 "Microsoft YaHei UI", sans-serif;
+  letter-spacing: .4px;
+  background: rgba(13,32,40,.84);
+  border: 1px solid #f0fcff45;
+  border-radius: 18px;
+  box-shadow: 0 2px 6px #081e2d26;
+}
+.school-tag[hidden] { display: none; }
+.school-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fish-color);
+}
+#death-count { display: block; color: #56524c; }
+#raise-again {
+  display: block;
+  margin: 0 auto;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: #075cb8;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

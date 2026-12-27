@@ -1,0 +1,12 @@
+.blue-control {
+  position:relative; border:1px solid #a6d6ff; border-radius:999px;
+  background:linear-gradient(#0091ff,#0074ed); color:#fff; cursor:pointer;
+  font:650 16px/1 system-ui,sans-serif;
+  box-shadow:0 3px 9px #07376b55; transition:box-shadow 110ms ease;
+}
+.blue-control:not(:disabled):is(:hover,:focus-visible) {background:linear-gradient(#0874d5,#065bb9);}
+.blue-control:not(:disabled):active {
+  background:linear-gradient(#0756a9,#084684); box-shadow:inset 0 2px 5px #072e5a88;
+}
+.blue-control:focus-visible {outline:2px solid white; outline-offset:3px;}
+.blue-control:disabled {background:#b9c2cb; border-color:#e1e5e9; box-shadow:none; cursor:default;}
